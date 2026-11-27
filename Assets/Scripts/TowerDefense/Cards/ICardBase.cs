@@ -73,4 +73,11 @@ public interface ICardBase
 
 
 
+    /*Summary:
+     *      gets the value multiplier of the card for the shop to use
+     *      
+     *  Return:
+     *      the value multiplier of the card in terms of 3-D world money
+     */
+    public int getValueMult();
 }

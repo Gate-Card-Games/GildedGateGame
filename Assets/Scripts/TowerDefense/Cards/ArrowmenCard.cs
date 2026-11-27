@@ -16,7 +16,7 @@ public class ArrowmenCard : MonoBehaviour, ICardBase, IDefensiveCard
 
     private const int cost = 1;
 
-    private const string cardName = "Swordsmen";
+    private const string cardName = "Arrowmen";
 
     private const string rarity = "Common";
 
@@ -116,5 +116,15 @@ public class ArrowmenCard : MonoBehaviour, ICardBase, IDefensiveCard
      */
     public GameObject place() { return cardTower; }
 
+    /*Summary:
+     *      gets the value multiplier of the card for the shop to use
+     *      
+     *  Return:
+     *      the value multiplier of the card in terms of 3-D world money
+     */
+    public int getValueMult()
+    {
+        return valueMult;
+    }
 
 }
