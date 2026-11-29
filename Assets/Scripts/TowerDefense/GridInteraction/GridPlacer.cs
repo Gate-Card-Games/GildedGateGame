@@ -30,7 +30,7 @@ public class GridPlacer : MonoBehaviour
         if (Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity, placementLayer))
         {
             Vector3 snappedWorldPos = grid.getCellCenter(hit.point);
-            snappedWorldPos.y += grid.getCellSize() / 2;
+            snappedWorldPos.y += grid.getCellSize();
 
 
             title.position = snappedWorldPos;

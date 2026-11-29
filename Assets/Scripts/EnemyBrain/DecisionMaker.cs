@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class DecisionMaker : MonoBehaviour
@@ -6,8 +7,6 @@ public class DecisionMaker : MonoBehaviour
     [SerializeField] private GridManager board;
 
     [SerializeField] private Hand hand;
-
-    [SerializeField] private GameObject path;
 
     private const int DEFENSE_COST = 20;
 
@@ -28,11 +27,11 @@ public class DecisionMaker : MonoBehaviour
     private int defenseMoney = 0;
 
 
-    private int getCost(ICardBase card, int x, int y)
+    private int getCost(ICardBase card)
     {
         if(card.isDefensiveCard())
         {
-            return getDefenseCost(card, x, y);
+            return getDefenseCost(card);
         }
         else
         {
@@ -46,16 +45,22 @@ public class DecisionMaker : MonoBehaviour
         return card.getCost() * ATTACK_COST + card.getValueMult() * VALUE_MULTIPLIER_POINTS;
     }
 
-    private int getDefenseCost(ICardBase card, int x, int y)
+    private int getDefenseCost(ICardBase card)
     {
-        return 0;
+        int cost = 0;
+
+        int range = ((IDefensiveCard)card).place().GetComponent<TowerBase>().getRange(); // gets the cards range
+
+        //Vector3
+
+        return cost;
     }
 
     private Vector3 getBestPos(int range)
     {
-        Vector3 pos = new Vector3();
+        Vector3 pos = new Vector3(); // the position of the best spot
 
-        int sum = -1;
+        int sum = -1; // the amount of paths on the best spot
 
         GameObject[,] grid = board.getItemsInGrid();
 
@@ -66,13 +71,39 @@ public class DecisionMaker : MonoBehaviour
                 Vector3 check = new Vector3(i, 0, j);
                 if(!board.isOccupied(check))
                 {
-                    break;
+                    int paths = getPaths(check, range, grid);
+                    if(sum < paths)
+                    {
+                        sum = paths;
+                        pos = check;
+                    }
+                    
                 }
             }
         }
 
+        pos.y = sum; // im doing this for storage of the sum
 
         return pos;
+    }
+
+    private int getPaths(Vector3 pos, int range, GameObject[,] grid)
+    {
+        int numPaths = 0;
+
+        for (int i = 0; i < range; i++)
+        {
+            int maxDist = (int)Math.Sqrt(Math.Pow(range-i,2) + i*i); // using pythagorean theorm to get the range that is left
+            for(int j = 0; j < maxDist; j++)
+            {
+                if(board.isOccupied(new Vector3(i, 0, j)) && !(grid[i,j] is TowerBase))
+                {
+                    numPaths++;
+                }
+            }
+        }
+
+        return numPaths;
     }
 
 

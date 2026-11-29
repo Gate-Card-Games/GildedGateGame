@@ -611,8 +611,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 722138748}
-  - component: {fileID: 722138749}
   - component: {fileID: 722138750}
+  - component: {fileID: 722138751}
   m_Layer: 0
   m_Name: Grid
   m_TagString: Untagged
@@ -635,22 +635,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &722138749
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 722138747}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 20a9f6206ce946940a4e5020e7fa92e5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GridManager
-  width: 10
-  height: 10
-  cellSize: 1
-  cellPrefab: {fileID: 4270310853473979718, guid: 2abea9cac2d7cb04ca54ddaaacbb6d4a, type: 3}
 --- !u!114 &722138750
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -665,12 +649,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GridPlacer
   boxTest: {fileID: 0}
   title: {fileID: 1301226212}
-  grid: {fileID: 722138749}
+  grid: {fileID: 0}
   placementLayer:
     serializedVersion: 2
     m_Bits: 4294967295
   dHand: {fileID: 2139329978}
   hand: {fileID: 2139329977}
+--- !u!114 &722138751
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 722138747}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: feb56d220a738864183a0cdd442a7d85, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GridManager
+  width: 10
+  height: 10
+  cellSize: 1
+  cellPrefab: {fileID: 4270310853473979718, guid: 2abea9cac2d7cb04ca54ddaaacbb6d4a, type: 3}
 --- !u!1 &1107529403
 GameObject:
   m_ObjectHideFlags: 0
