@@ -52,6 +52,8 @@ public class DecisionMaker : MonoBehaviour
 
                 GameObject objVar = hand.playCard(item.getSlot());
 
+                GameObject obj = Instantiate(objVar,item.getPosition(), Quaternion.identity);
+
                 board.placeObject(objVar, item.getPosition());
 
                 defenseMoney -= item.getCard().getCost();
@@ -130,7 +132,7 @@ public class DecisionMaker : MonoBehaviour
         return cost;
     }
 
-    private Vector3 getBestPos(int range)
+    private Vector3 getBestPos(int range) //Can be optimized into O(N^2) by giving the A* path and branching off from it to add 1 to each item in range
     {
         Vector3 pos = new Vector3(); // the position of the best spot
 

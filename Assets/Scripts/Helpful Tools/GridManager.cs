@@ -184,6 +184,7 @@ public class GridManager : MonoBehaviour
 
         int y = index / width;
 
+        obj.transform.localScale *= cellSize;
        
         replaceSpot(x, y, obj);
     }

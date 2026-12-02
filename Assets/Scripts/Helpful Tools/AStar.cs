@@ -12,6 +12,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class AStar : MonoBehaviour
 {
@@ -20,6 +21,13 @@ public class AStar : MonoBehaviour
     [SerializeField] private GameObject start;
 
     [SerializeField] private GameObject end;
+
+    private GridStorage store;
+
+    private void Awake()
+    {
+        store = GameObject.FindGameObjectWithTag("Grid").GetComponent<GridStorage>();
+    }
 
     /**Summary:
      *      finds where the object to start searching from is
@@ -204,11 +212,21 @@ public class AStar : MonoBehaviour
      *      just used for the button
      * 
      */
-    public void basicFun()
+    public void TestAStar()
     {
         List<Vector3> path = locate(); //Currently Has Bugs 
 
-        Debug.Log("Path Length: " + path.Count); //just tells us the length of the path it got
+        Debug.Log(path.Count());
+        if (path.Count() > 0)
+        {
+            store.setGrid(grid.getItemsInGrid());
+
+            store.setPath(path);
+
+            DontDestroyOnLoad(store);
+
+            SceneManager.LoadScene("MenuScene");
+        }
 
 
     }

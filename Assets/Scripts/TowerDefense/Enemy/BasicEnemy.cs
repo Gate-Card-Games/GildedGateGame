@@ -16,7 +16,25 @@ public class BasicEnemy : MonoBehaviour, IEnemyBase
     private int health = 5; //subject to change
     private float speed = 1; // subject to change
 
+    private float speedModifier = 1;
+
     private int currentPos = 0;
+
+
+
+    /**Summary:
+     *  changes the modifier by multipling whatever the value provided is and the current modifier
+     * 
+     * 
+     * Parmeter:
+     *      newMod:
+     *          the other value that you want to multiply speedModifier by
+     * 
+     */
+    public void changeModifier(float newMod)
+    {
+        speedModifier *= newMod;
+    }
 
     /*Summary:
      *  returns the current health of the enemy
@@ -82,7 +100,7 @@ public class BasicEnemy : MonoBehaviour, IEnemyBase
 
         float distToNextPoint =  Mathf.Abs(totalZ + totalX); //One will always be 0
 
-        if(distToNextPoint < speed)
+        if(distToNextPoint < speed * speedModifier)
         {
             this.transform.position = path[currentPos];
             currentPos += 1;
@@ -91,22 +109,22 @@ public class BasicEnemy : MonoBehaviour, IEnemyBase
         {
             if(thisX > 0)
             {
-                transform.position = new Vector3(transform.position.x + 1, transform.position.y, transform.position.z);
+                transform.position = new Vector3(transform.position.x + speed * speedModifier, transform.position.y, transform.position.z);
             }
             else
             {
-                transform.position = new Vector3(transform.position.x - 1, transform.position.y, transform.position.z);
+                transform.position = new Vector3(transform.position.x - speed * speedModifier, transform.position.y, transform.position.z);
             }
         }
         else
         {
             if (thisZ > 0)
             {
-                transform.position = new Vector3(transform.position.x, transform.position.y + 1, transform.position.z);
+                transform.position = new Vector3(transform.position.x, transform.position.y, transform.position.z + speed * speedModifier);
             }
             else
             {
-                transform.position = new Vector3(transform.position.x, transform.position.y - 1, transform.position.z);
+                transform.position = new Vector3(transform.position.x, transform.position.y, transform.position.z - speed * speedModifier);
             }
         }
 
