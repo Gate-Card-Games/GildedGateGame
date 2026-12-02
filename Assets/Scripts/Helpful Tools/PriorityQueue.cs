@@ -205,6 +205,17 @@ public class PriorityQueue<T> where T : IComparable<T>
         return true;
     }
 
+    /**Summary:
+     *      removes all of the elements from the Priority Queue and sets it to an empty array
+     * 
+     */
+    public void clear()
+    {
+        size = 0;
+
+        elementNodes = new T[size];
+    }
+
     /*Summary:
      *      Shifts the element down until its in the proper place starting from the given element
      * 
