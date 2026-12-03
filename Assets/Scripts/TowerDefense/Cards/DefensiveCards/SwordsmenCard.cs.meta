@@ -1,2 +1,13 @@
 fileFormatVersion: 2
 guid: 46dcee6bc9ef4d247899ce339fc2c905
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - cardDisplay: {fileID: 101721203945908360, guid: a1025ea0cb1a09d24834bc0cb7be7cc2, type: 3}
+  - cardTower: {fileID: 5402368090377166067, guid: 0f9ebe07935ee7b4a88d7afef26d34aa, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

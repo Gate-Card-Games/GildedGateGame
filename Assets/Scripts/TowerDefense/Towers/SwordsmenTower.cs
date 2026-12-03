@@ -20,7 +20,7 @@ public class SwordsmenTower : TowerBase
     {
         setAttack(5);
         setAttackSpeed(0.2f);
-        setRange(10);
+        setRange(3);
     }
 
 }
