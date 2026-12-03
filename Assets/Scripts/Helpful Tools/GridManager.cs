@@ -10,6 +10,7 @@ using JetBrains.Annotations;
 using NUnit.Framework;
 using System.Collections.Generic;
 using System.Runtime.ConstrainedExecution;
+using Unity.Burst.CompilerServices;
 using UnityEngine;
 
 public class GridManager : MonoBehaviour
@@ -160,7 +161,17 @@ public class GridManager : MonoBehaviour
     {
         if (!(boxList[y, x] == default))
         {
-            Destroy(boxList[y, x]);
+            RaycastHit hit;
+
+            LayerMask layerMask = ~0;
+
+            Physics.Raycast(gridSpots[x + y * height].transform.position, transform.TransformDirection(Vector3.forward), out hit, Mathf.Infinity, layerMask);
+
+            string RaycastReturn = hit.collider.gameObject.name;
+
+            GameObject FoundObject = GameObject.Find(RaycastReturn);
+
+            Destroy(FoundObject);
         }
         boxList[y, x] = obj;
     }
@@ -184,7 +195,9 @@ public class GridManager : MonoBehaviour
 
         int y = index / width;
 
-        obj.transform.localScale *= cellSize;
+        var work = Instantiate(obj, pos, Quaternion.identity);
+
+        work.transform.localScale *= cellSize;
        
         replaceSpot(x, y, obj);
     }
@@ -284,17 +297,18 @@ public class GridManager : MonoBehaviour
         this.width = width;
         this.height = height;
         removeGrid();
-        boxList = gridItems;
         loadGrid();
+        boxList = gridItems;
         for(int i = 0; i < height; i++)
         {
             for(int j = 0; j < width; j++)
             {
-                if (!(boxList[i,j].Equals(default)))
+                if (!(boxList[i,j] == default))
                 {
                     GameObject obj = boxList[i, j];
-                    obj.transform.position = gridSpots[j + (i * width)].position;
-                    obj.transform.position = new Vector3(obj.transform.position.x, obj.transform.position.y + cellSize / 2, obj.transform.position.z);
+                    Vector3 pos = getCellCenter(gridSpots[i + j * height].transform.position);
+                    GameObject newObj = Instantiate(obj, pos, Quaternion.identity);
+                    newObj.transform.position = new Vector3(newObj.transform.position.x, newObj.transform.position.y + cellSize, newObj.transform.position.z);
                 }
             }
         }

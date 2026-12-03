@@ -613,6 +613,7 @@ GameObject:
   - component: {fileID: 722138748}
   - component: {fileID: 722138750}
   - component: {fileID: 722138751}
+  - component: {fileID: 722138752}
   m_Layer: 0
   m_Name: Grid
   m_TagString: Untagged
@@ -671,97 +672,19 @@ MonoBehaviour:
   height: 10
   cellSize: 1
   cellPrefab: {fileID: 4270310853473979718, guid: 2abea9cac2d7cb04ca54ddaaacbb6d4a, type: 3}
---- !u!1 &787011687
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 787011689}
-  - component: {fileID: 787011688}
-  - component: {fileID: 787011692}
-  - component: {fileID: 787011691}
-  - component: {fileID: 787011690}
-  m_Layer: 0
-  m_Name: DecisionMaker
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &787011688
+--- !u!114 &722138752
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 787011687}
+  m_GameObject: {fileID: 722138747}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c332a495ee7b95749af7ec17b10104d9, type: 3}
+  m_Script: {fileID: 11500000, guid: edd6fa4025ee8144b94c72b419230cda, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DecisionMaker
-  board: {fileID: 787011692}
-  hand: {fileID: 787011690}
---- !u!4 &787011689
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 787011687}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.27735, y: 0, z: 2.82976}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &787011690
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 787011687}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1286136a2ce219646a8b749e84861e4f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Hand
-  deck: {fileID: 787011691}
---- !u!114 &787011691
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 787011687}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e11bef52e8e4e0f42bb44b50cfadef40, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Deck
-  debugCard: {fileID: 0}
---- !u!114 &787011692
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 787011687}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: feb56d220a738864183a0cdd442a7d85, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GridManager
-  width: 0
-  height: 0
-  cellSize: 0
-  cellPrefab: {fileID: 4270310853473979718, guid: 2abea9cac2d7cb04ca54ddaaacbb6d4a, type: 3}
+  m_EditorClassIdentifier: Assembly-CSharp::GridLoader
+  gridManager: {fileID: 722138751}
 --- !u!1 &1107529403
 GameObject:
   m_ObjectHideFlags: 0
@@ -1561,4 +1484,3 @@ SceneRoots:
   - {fileID: 1690626906}
   - {fileID: 1107529405}
   - {fileID: 722138748}
-  - {fileID: 787011689}

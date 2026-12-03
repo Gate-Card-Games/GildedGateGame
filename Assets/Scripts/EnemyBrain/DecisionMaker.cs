@@ -5,7 +5,7 @@ using static UnityEditor.PlayerSettings;
 public class DecisionMaker : MonoBehaviour
 {
 
-    [SerializeField] private GridManager board;
+    /*[SerializeField] private GridManager board;
 
     [SerializeField] private Hand hand;
 
@@ -182,5 +182,5 @@ public class DecisionMaker : MonoBehaviour
         return numPaths;
     }
 
-
+    */
 }

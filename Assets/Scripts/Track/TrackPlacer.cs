@@ -34,9 +34,9 @@ public class TrackPlacer : MonoBehaviour
             title.position = snappedWorldPos;
             if (Input.GetMouseButtonDown(0))
             {
-                var work = Instantiate(boxTest, title.position, Quaternion.identity);
-                grid.placeObject(work, snappedWorldPos);
-                occupiedPosition.Add(work.transform.position);
+                
+                grid.placeObject(boxTest, snappedWorldPos);
+                occupiedPosition.Add(boxTest.transform.position);
             }
         }
 
