@@ -165,7 +165,9 @@ public class GridManager : MonoBehaviour
 
             LayerMask layerMask = ~0;
 
-            Physics.Raycast(gridSpots[x + y * height].transform.position, transform.TransformDirection(Vector3.forward), out hit, Mathf.Infinity, layerMask);
+            Vector3 place = new Vector3(gridSpots[x + y * height].transform.position.x, gridSpots[x + y * height].transform.position.y + (int)(cellSize / 2), gridSpots[x + y * height].transform.position.z);
+
+            Physics.Raycast(place, gridSpots[x + y * height].transform.TransformDirection(Vector3.up), out hit, Mathf.Infinity, layerMask);
 
             string RaycastReturn = hit.collider.gameObject.name;
 
@@ -273,9 +275,7 @@ public class GridManager : MonoBehaviour
             {
                 Destroy(gridSpots[j + (i * width)].gameObject);
 
-                Destroy(boxList[i, j]);
-
-                boxList[i, j] = default;
+                replaceSpot(i , j, default);
             }
         }
     }
