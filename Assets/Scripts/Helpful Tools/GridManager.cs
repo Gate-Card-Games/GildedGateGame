@@ -161,19 +161,19 @@ public class GridManager : MonoBehaviour
     {
         if (!(boxList[y, x] == default))
         {
+
+            
             RaycastHit hit;
 
             LayerMask layerMask = ~0;
 
             Vector3 place = new Vector3(gridSpots[x + y * height].transform.position.x, gridSpots[x + y * height].transform.position.y + (int)(cellSize / 2), gridSpots[x + y * height].transform.position.z);
 
-            Physics.Raycast(place, gridSpots[x + y * height].transform.TransformDirection(Vector3.up), out hit, Mathf.Infinity, layerMask);
+            Debug.Log("X: " + x + " Y: " + y + " Place: " + place.ToString());
 
-            string RaycastReturn = hit.collider.gameObject.name;
+            Physics.Raycast(place, Vector3.up, out hit, cellSize, layerMask);
 
-            GameObject FoundObject = GameObject.Find(RaycastReturn);
-
-            Destroy(FoundObject);
+            Destroy(hit.collider.gameObject);
         }
         boxList[y, x] = obj;
     }
@@ -197,11 +197,17 @@ public class GridManager : MonoBehaviour
 
         int y = index / width;
 
-        var work = Instantiate(obj, pos, Quaternion.identity);
+        Vector3 newPos  = getCellCenter(pos);
 
-        work.transform.localScale *= cellSize;
+        newPos.y = newPos.y + cellSize;
+
+        
        
         replaceSpot(x, y, obj);
+
+        var work = Instantiate(obj, newPos, Quaternion.identity);
+
+        work.transform.localScale *= cellSize;
     }
 
     /*Summary:
