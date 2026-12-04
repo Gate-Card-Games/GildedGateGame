@@ -708,7 +708,7 @@ MonoBehaviour:
         m_MethodName: changePlacer
         m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 5230784132397654856, guid: 015522d112f1e3143917c51e659241c5, type: 3}
+          m_ObjectArgument: {fileID: 670633367305886597, guid: 015522d112f1e3143917c51e659241c5, type: 3}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
@@ -1389,7 +1389,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AStar
   grid: {fileID: 1959506445}
   start: {fileID: 4092340443414754027, guid: a2726280cb4a93f4a857292c9e06972f, type: 3}
-  end: {fileID: 5230784132397654856, guid: 015522d112f1e3143917c51e659241c5, type: 3}
+  end: {fileID: 670633367305886597, guid: 015522d112f1e3143917c51e659241c5, type: 3}
 --- !u!4 &1675953055
 Transform:
   m_ObjectHideFlags: 0
@@ -1750,10 +1750,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20a9f6206ce946940a4e5020e7fa92e5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GridManager
-  width: 10
-  height: 10
-  cellSize: 1
-  cellPrefab: {fileID: 4270310853473979718, guid: 2abea9cac2d7cb04ca54ddaaacbb6d4a, type: 3}
+  width: 0
+  height: 0
+  cellSize: 0
+  cellPrefab: {fileID: 0}
 --- !u!4 &1959506443
 Transform:
   m_ObjectHideFlags: 0
