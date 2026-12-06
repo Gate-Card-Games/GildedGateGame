@@ -30,6 +30,7 @@ public class EnemyManager : MonoBehaviour
         enemies = spawner.getEnemies();
         if (spawner.getWaveOver() && getNumEnemies() == 0)
         {
+            deleteAllEnemies();
             waveOn++;
             waveText.text = "Wave: " + waveOn;
             spawner.spawnWave();
@@ -48,12 +49,20 @@ public class EnemyManager : MonoBehaviour
 
         for (int i = 0; i < enemies.Count(); i++)
         {
-            if (enemies[i] != default)
+            if (((MonoBehaviour)enemies[i]).gameObject.activeInHierarchy)
             {
                 total++;
             }
         }
         return total;
+    }
+
+    private void deleteAllEnemies()
+    {
+        for(int i = 0; i < enemies.Length; i++)
+        {
+            Destroy(((MonoBehaviour)enemies[i]).gameObject);
+        }
     }
 
     private IEnumerator startFirstWave()

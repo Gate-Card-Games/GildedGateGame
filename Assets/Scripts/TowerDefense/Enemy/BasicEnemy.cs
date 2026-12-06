@@ -5,10 +5,19 @@
  * Collaborators N\A
  */
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class BasicEnemy : MonoBehaviour, IEnemyBase
 {
+
+    private float gridX;
+
+    private float gridZ;
+
+    private float gridY;
+
+    private float cellScale;
     private List<Vector3> path;
 
     private NexusHealth enemyNexus;
@@ -25,6 +34,19 @@ public class BasicEnemy : MonoBehaviour, IEnemyBase
         enemyNexus = GameObject.FindGameObjectWithTag("End").GetComponent<NexusHealth>();
 
         path = GameObject.FindGameObjectWithTag("Grid").GetComponent<GridStorage>().getPath();
+
+        GameObject grid = GameObject.FindWithTag("grid");
+
+        gridX = grid.transform.position.x;
+
+        gridZ = grid.transform.position.z;
+
+        gridY = grid.transform.position.y;
+
+        cellScale = grid.GetComponent<GridManager>().getCellSize();
+
+        gameObject.transform.localScale *= cellScale;
+
     }
 
     /**Summary:
@@ -65,7 +87,7 @@ public class BasicEnemy : MonoBehaviour, IEnemyBase
     {
         health -= damage;
         if (health <= 0)
-            Destroy(gameObject);
+            gameObject.SetActive(false);
     }
 
     /*Summary:
@@ -91,13 +113,15 @@ public class BasicEnemy : MonoBehaviour, IEnemyBase
      */
     public void move()
     {
+        if (currentPos + 1 == path.Count())
+            return;
         float thisZ = this.transform.position.z;
 
         float thisX = this.transform.position.x;
 
-        float endPosX = path[currentPos + 1].x;
+        float endPosX = path[currentPos + 1].x + gridX;
 
-        float endPosZ = path[currentPos + 1].z; //works because it destroys itself if it hits the last node and start and end are different
+        float endPosZ = path[currentPos + 1].z + gridZ; //works because it destroys itself if it hits the last node and start and end are different
 
         float totalZ = thisZ - endPosZ;
 
@@ -108,7 +132,15 @@ public class BasicEnemy : MonoBehaviour, IEnemyBase
 
         if(distToNextPoint < speed * speedModifier)
         {
-            gameObject.transform.position = path[currentPos + 1];
+            Vector3 pos = new Vector3();
+            pos.x = path[currentPos + 1].x + gridX;
+
+            pos.y = gridY + cellScale;
+
+            pos.z = gridZ + path[currentPos + 1].z;
+
+            gameObject.transform.position = pos;
+
             currentPos += 1;
         }
         else if(totalX != 0)
@@ -137,7 +169,7 @@ public class BasicEnemy : MonoBehaviour, IEnemyBase
         if(currentPos >= path.Count - 1)
         {
             enemyNexus.changeHealth(-1 * health);
-            Destroy(this);
+            gameObject.SetActive(false);
         }
 
 

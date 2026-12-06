@@ -1,16 +1,24 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class BuffingEnemy : MonoBehaviour, IEnemyBase
 {
     [SerializeField] private GameObject deathCollider;
 
-    [SerializeField] private List<Vector3> path;
+    private float gridX;
+
+    private float gridZ;
+
+    private float gridY;
+
+    private float cellScale;
+    private List<Vector3> path;
 
     private NexusHealth enemyNexus;
 
     private int health = 10; //subject to change
-    private float speed = 2; // subject to change
+    private float speed = 2f; // subject to change
 
     private float speedModifier = 1;
 
@@ -22,6 +30,18 @@ public class BuffingEnemy : MonoBehaviour, IEnemyBase
         enemyNexus = GameObject.FindGameObjectWithTag("End").GetComponent<NexusHealth>();
 
         path = GameObject.FindGameObjectWithTag("Grid").GetComponent<GridStorage>().getPath();
+
+        GameObject grid = GameObject.FindWithTag("grid");
+
+        gridX = grid.transform.position.x;
+
+        gridZ = grid.transform.position.z;
+
+        gridY = grid.transform.position.y;
+
+        cellScale = grid.GetComponent<GridManager>().getCellSize();
+
+        gameObject.transform.localScale *= cellScale;
 
 
     }
@@ -70,7 +90,7 @@ public class BuffingEnemy : MonoBehaviour, IEnemyBase
 
             Destroy(newObj);
 
-            Destroy(gameObject);
+            gameObject.SetActive(false);
         }
     }
 
@@ -97,58 +117,64 @@ public class BuffingEnemy : MonoBehaviour, IEnemyBase
      */
     public void move()
     {
+        if (currentPos + 1 == path.Count())
+            return;
         float thisZ = this.transform.position.z;
 
         float thisX = this.transform.position.x;
 
-        float endPosX = path[currentPos + 1].x;
+        float endPosX = path[currentPos + 1].x + gridX;
 
-        float endPosZ = path[currentPos + 1].z; //works because it destroys itself if it hits the last node and start and end are different
+        float endPosZ = path[currentPos + 1].z + gridZ; //works because it destroys itself if it hits the last node and start and end are different
 
         float totalZ = thisZ - endPosZ;
 
         float totalX = thisX - endPosX;
 
-        float distToNextPoint = Mathf.Abs(totalZ + totalX); //One will always be 0
+        float distToNextPoint = Mathf.Abs(totalZ + totalX); //One is alway = to 0 so pythagoreans will give the other
+
 
         if (distToNextPoint < speed * speedModifier)
         {
-            this.transform.position = path[currentPos];
+            Vector3 pos = new Vector3();
+            pos.x = path[currentPos + 1].x + gridX;
+
+            pos.y = gridY + cellScale;
+
+            pos.z = gridZ + path[currentPos + 1].z;
+
+            gameObject.transform.position = pos;
+
             currentPos += 1;
         }
-        else if (thisX != 0)
+        else if (totalX != 0)
         {
-            if (thisX > 0)
+            if (totalX > 0)
             {
-                transform.position = new Vector3(transform.position.x + speed * speedModifier, transform.position.y, transform.position.z);
+                transform.position = new Vector3(transform.position.x - speed * speedModifier, transform.position.y, transform.position.z);
             }
             else
             {
-                transform.position = new Vector3(transform.position.x - speed * speedModifier, transform.position.y, transform.position.z);
+                transform.position = new Vector3(transform.position.x + speed * speedModifier, transform.position.y, transform.position.z);
             }
         }
         else
         {
-            if (thisZ > 0)
+            if (totalZ > 0)
             {
-                transform.position = new Vector3(transform.position.x, transform.position.y, transform.position.z + speed * speedModifier);
+                transform.position = new Vector3(transform.position.x, transform.position.y, transform.position.z - speed * speedModifier);
             }
             else
             {
-                transform.position = new Vector3(transform.position.x, transform.position.y, transform.position.z - speed * speedModifier);
+                transform.position = new Vector3(transform.position.x, transform.position.y, transform.position.z + speed * speedModifier);
             }
         }
 
         if (currentPos >= path.Count - 1)
         {
             enemyNexus.changeHealth(-1 * health);
-            Destroy(this);
+            gameObject.SetActive(false);
         }
-
-
-
-        //Need another function mainly A* to function by getting the direction
-        //Ill probaly implemeant a feature to move an object by appling a force or using its transform
     }
 
     /*Summary:
