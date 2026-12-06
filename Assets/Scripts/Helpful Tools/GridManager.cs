@@ -53,7 +53,7 @@ public class GridManager : MonoBehaviour
         gridSpots = new List<Transform>();
 
 
-        for(int i = 0; i < height; i++)
+        for(int i = 0; i < height; i++) 
         {
             float tempX = x;
             for(int j = 0; j < width; j++)
@@ -90,22 +90,27 @@ public class GridManager : MonoBehaviour
      */
     public Vector3 getCellCenter(Vector3 pos)
     {
-        for(int i = 0; i < gridSpots.Count; i++)
+        for(int i = 0; i < width; i++)
         {
             //getting the other values for easier use
             float posX = pos.x;
             float posZ = pos.z;
 
             //getting this obj positon
-            float thisZ = gridSpots[i].transform.position.z;
-            float thisX = gridSpots[i].transform.position.x;
+            
+            float thisX = gameObject.transform.position.x + (cellSize * i);
 
             float dist = cellSize / 2;
 
-            //Checks if its the square in range
-            if(posX - dist <= thisX && posX + dist >= thisX && posZ - dist <= thisZ && posZ + dist >= thisZ)
+            for (int j = 0; j < height; j++)
             {
-                return gridSpots[i].transform.position;
+                float thisZ = gameObject.transform.position.z + j * cellSize;
+
+                //Checks if its the square in range
+                if (posX - dist <= thisX && posX + dist >= thisX && posZ - dist <= thisZ && posZ + dist >= thisZ)
+                {
+                    return new Vector3(thisX, gameObject.transform.position.y, thisZ);
+                }
             }
         }
 
@@ -123,25 +128,34 @@ public class GridManager : MonoBehaviour
      */
     private int getIndexOfPos(Vector3 pos)
     {
-        for (int i = 0; i < gridSpots.Count; i++)
+        //getting the other values for easier use
+        float posX = pos.x;
+        float posZ = pos.z;
+
+        float dist = cellSize / 2;
+
+        for (int i = 0; i < width; i++)
         {
-            //getting the other values for easier use
-            float posX = pos.x;
-            float posZ = pos.z;
-
+            
             //getting this obj positon
-            float thisZ = gridSpots[i].transform.position.z;
-            float thisX = gridSpots[i].transform.position.x;
 
-            float dist = cellSize / 2;
+            float thisX = gameObject.transform.position.x + (cellSize * i);
 
-            //Checks if its the square in range
-            if (posX - dist <= thisX && posX + dist >= thisX && posZ - dist <= thisZ && posZ + dist >= thisZ)
+            
+
+
+            for (int j = 0; j < height; j++)
             {
-                return i;
-            }
-        }
+                float thisZ = gameObject.transform.position.z + j * cellSize;
 
+                //Checks if its the square in range
+                if (posX - dist <= thisX && posX + dist >= thisX && posZ - dist <= thisZ && posZ + dist >= thisZ)
+                {
+                    return i + j * height;
+                }
+            }
+            
+        }
         return -1;
     }
 
@@ -168,8 +182,6 @@ public class GridManager : MonoBehaviour
             LayerMask layerMask = ~0;
 
             Vector3 place = new Vector3(gridSpots[x + y * height].transform.position.x, gridSpots[x + y * height].transform.position.y + (int)(cellSize / 2), gridSpots[x + y * height].transform.position.z);
-
-            Debug.Log("X: " + x + " Y: " + y + " Place: " + place.ToString());
 
             Physics.Raycast(place, Vector3.up, out hit, cellSize, layerMask);
 
@@ -339,6 +351,7 @@ public class GridManager : MonoBehaviour
 
         if (index == -1)
         {
+            Debug.Log("The Index Was Not Found");
             return retArr;
         }
         if (index - width >= 0)

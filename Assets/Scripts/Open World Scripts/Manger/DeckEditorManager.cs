@@ -39,6 +39,7 @@ public class DeckEditorManager : MonoBehaviour
     }
     public void AddCardToDeck(GameObject newCard)
     {
+        //DontDestroyOnLoad(newCard);
         ICardBase card = newCard.GetComponent<ICardBase>();
         if (card != null)
         {

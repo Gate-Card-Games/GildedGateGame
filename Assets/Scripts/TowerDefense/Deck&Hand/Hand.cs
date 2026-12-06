@@ -27,6 +27,8 @@ public class Hand : MonoBehaviour
         handSize = 5;
         currentHandSize = handSize;
         hand = new ICardBase[handSize];
+        setHand();
+
     }
 
     /*Summary:

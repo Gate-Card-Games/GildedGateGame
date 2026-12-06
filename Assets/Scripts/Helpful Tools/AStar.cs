@@ -37,22 +37,7 @@ public class AStar : MonoBehaviour
      */
     private GameObject getStart()
     {
-        GameObject[,] obj = grid.getItemsInGrid();
-
-        for(int i = 0; i < obj.GetLength(0); i++)
-        {
-            for(int j = 0; j < obj.GetLength(1); j++)
-            {
-                if (obj[i, j] == default)
-                    continue;
-                if (obj[i, j].tag == "Start")
-                {
-                    return obj[i, j];
-                }
-            }
-        }
-
-        return default;
+        return GameObject.FindWithTag("Start");
     }
 
     /**Summary:
@@ -63,22 +48,7 @@ public class AStar : MonoBehaviour
      */
     private GameObject getEnd()
     {
-        GameObject[,] obj = grid.getItemsInGrid();
-
-        for (int i = 0; i < obj.GetLength(0); i++)
-        {
-            for (int j = 0; j < obj.GetLength(1); j++)
-            {
-                if (obj[i, j] == default)
-                    continue;
-                if (obj[i,j].tag == "End")
-                {
-                    return obj[i, j];
-                }
-            }
-        }
-
-        return default;
+        return GameObject.FindWithTag("End");
     }
 
     /**Summary:
@@ -99,24 +69,28 @@ public class AStar : MonoBehaviour
 
         List<int> neighborLocs = grid.getAllNeighbors(pos);
 
+
         GameObject[,] items = grid.getItemsInGrid();
 
-        for(int i = 0; i < neighborLocs.Count; i++)
+        for(int i = 0; i < neighborLocs.Count(); i++)
         {
             int index = neighborLocs[i];
             
             int x = index % grid.getWidth();
 
-            int y = index / grid.getWidth();
+            int y = index / grid.getHeight();
 
             if (isPosNull(y,x))
             {
+                Vector3 neighborPos = new Vector3(grid.transform.position.x + x * grid.getCellSize(), 0, grid.transform.position.z + y * grid.getCellSize());
                 continue;
             }
             else
             {
 
-                validNeighbors.Add(items[y, x].transform.position);
+                Vector3 neighborPos = new Vector3(grid.transform.position.x + x * grid.getCellSize(), 0 , grid.transform.position.z + y * grid.getCellSize());
+
+                validNeighbors.Add(grid.getCellCenter(neighborPos));
             }
         }
 
@@ -165,19 +139,19 @@ public class AStar : MonoBehaviour
             AStarHelper helper = pq.poll();
             if(helper == default(AStarHelper))
             {
-                Debug.Log("Not Possible, Found at Point: " + i);
+                Debug.Log("Not Possible, Found at Point: " + i );
                 break;
             }
+
 
             path = helper.getPath();
 
 
-            current = path[path.Count - 1]; //gets the latest one added
+            current = path[path.Count() - 1]; //gets the latest one added
 
             visited.Add(current); //may be able to be removed
 
-            List<Vector3> neigbors = getNeighbors(current);
-
+            List<Vector3> neigbors = getNeighbors(current); //Why is this not running??????
 
             for(int j = 0; j < neigbors.Count;j++) //adds the neigbors
             {
@@ -216,8 +190,7 @@ public class AStar : MonoBehaviour
     {
         List<Vector3> path = locate(); //Currently Has Bugs 
 
-        Debug.Log(path.Count());
-        if (path.Count() > 0)
+        if (path.Count() > 1)
         {
             store.setGrid(grid.getItemsInGrid());
 
@@ -227,7 +200,10 @@ public class AStar : MonoBehaviour
 
             SceneManager.LoadScene("MenuScene");
         }
-
+        else
+        {
+            Debug.Log(path.Count());
+        }
 
     }
 

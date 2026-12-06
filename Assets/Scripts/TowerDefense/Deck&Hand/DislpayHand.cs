@@ -19,10 +19,18 @@ public class DislpayHand : MonoBehaviour
 {
     [SerializeField] Hand playerHand;
 
+    [SerializeField] int scale;
+
     //instant variables
     private int cardCurrentlyOn = -1;
 
     private List<GameObject> cardArr;
+
+
+    public void Start()
+    {
+        display();
+    }
 
     /*Summary:
      *      changes the set cardCurrentlyOn into the index provided
@@ -71,7 +79,11 @@ public class DislpayHand : MonoBehaviour
             }
             else
             {
+                Vector3 pos = new Vector3(-9.0f * scale + size * (card.transform.localScale.x + 1) * scale, 0.0f, -5.2f * scale);
                 var newCard = makeCard(card);
+
+                newCard.transform.position = pos;
+
                 PositionInHand newPos = newCard.GetComponent<PositionInHand>();
                 newPos.changePositionInHand(size);
                 cardArr[size] = newCard;
@@ -98,7 +110,17 @@ public class DislpayHand : MonoBehaviour
         for (int i = 0; i < size; i++)
         {
             GameObject card = playerHand.getItem(i).getCardDisplay();
+
+            Debug.Log(card);
+
+            Vector3 pos = new Vector3(-9.0f * scale + i * (card.transform.localScale.x + 1) * scale, 0.0f, -5.2f * scale);
+
             var newCard = makeCard(card);
+
+            newCard.transform.position = pos;
+
+            newCard.transform.localScale *= scale;
+
             PositionInHand posInHand = newCard.GetComponent<PositionInHand>();
             posInHand.changePositionInHand(i);
             cardArr.Add(newCard);
@@ -120,17 +142,9 @@ public class DislpayHand : MonoBehaviour
      */
     private GameObject makeCard(GameObject card)
     {
-        return Instantiate(card, new Vector3(-6.0f, 0.0f, 0.0f), card.transform.rotation) as GameObject;
+        return Instantiate(card, new Vector3(), card.transform.rotation) as GameObject;
     }
 
 
-
-    /*Summary:
-     *      just calls the display function (I can delete this later)
-     */
-    public void displayAll()
-    {
-        display();
-    }
 
 }

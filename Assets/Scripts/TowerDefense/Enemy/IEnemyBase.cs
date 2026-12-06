@@ -59,7 +59,16 @@ public interface IEnemyBase : IComparable<IEnemyBase>
      */
     public float getDistToObj(float objX, float objY);
 
-
+    /**Summary:
+     *  changes the modifier by multipling whatever the value provided is and the current modifier
+     * 
+     * 
+     * Parmeter:
+     *      newMod:
+     *          the other value that you want to multiply speedModifier by
+     * 
+     */
+    public void changeModifier(float newMod);
 
 
     /*Summary:

@@ -9,9 +9,9 @@ using UnityEngine;
 
 public class BasicEnemy : MonoBehaviour, IEnemyBase
 {
-    [SerializeField] private List<Vector3> path;
+    private List<Vector3> path;
 
-    [SerializeField] private NexusHealth enemyNexus;
+    private NexusHealth enemyNexus;
 
     private int health = 5; //subject to change
     private float speed = 1; // subject to change
@@ -20,7 +20,12 @@ public class BasicEnemy : MonoBehaviour, IEnemyBase
 
     private int currentPos = 0;
 
+    public void Awake()
+    {
+        enemyNexus = GameObject.FindGameObjectWithTag("End").GetComponent<NexusHealth>();
 
+        path = GameObject.FindGameObjectWithTag("Grid").GetComponent<GridStorage>().getPath();
+    }
 
     /**Summary:
      *  changes the modifier by multipling whatever the value provided is and the current modifier
