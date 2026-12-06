@@ -321,9 +321,9 @@ public class GridManager : MonoBehaviour
         {
             for(int j = 0; j < width; j++)
             {
-                if (!(boxList[i,j] == default))
+                if (!(boxList[j,i] == default))
                 {
-                    GameObject obj = boxList[i, j];
+                    GameObject obj = boxList[j, i];
                     Vector3 pos = getCellCenter(gridSpots[i + j * height].transform.position);
                     GameObject newObj = Instantiate(obj, pos, Quaternion.identity);
                     newObj.transform.position = new Vector3(newObj.transform.position.x, newObj.transform.position.y + cellSize, newObj.transform.position.z);

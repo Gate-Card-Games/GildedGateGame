@@ -27,21 +27,33 @@ public class EnemyManager : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if(spawner.getWaveOver())
+        enemies = spawner.getEnemies();
+        if (spawner.getWaveOver() && getNumEnemies() == 0)
         {
             waveOn++;
             waveText.text = "Wave: " + waveOn;
             spawner.spawnWave();
         }    
-        enemies = spawner.getEnemies();
-        if (enemies.Count() > 0)
+        
+        for (int i = 0; i < enemies.Length; i++)
         {
-            for (int i = 0; i < enemies.Length; i++)
+            if (enemies[i] != default)
+                enemies[i].move();
+        }
+    }
+
+    private int getNumEnemies()
+    {
+        int total = 0;
+
+        for (int i = 0; i < enemies.Count(); i++)
+        {
+            if (enemies[i] != default)
             {
-                if (enemies[i] != default)
-                    enemies[i].move();
+                total++;
             }
         }
+        return total;
     }
 
     private IEnumerator startFirstWave()

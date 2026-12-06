@@ -103,33 +103,34 @@ public class BasicEnemy : MonoBehaviour, IEnemyBase
 
         float totalX = thisX - endPosX;
 
-        float distToNextPoint =  Mathf.Abs(totalZ + totalX); //One will always be 0
+        float distToNextPoint =  Mathf.Abs(totalZ + totalX); //One is alway = to 0 so pythagoreans will give the other
+
 
         if(distToNextPoint < speed * speedModifier)
         {
-            this.transform.position = path[currentPos];
+            gameObject.transform.position = path[currentPos + 1];
             currentPos += 1;
         }
-        else if(thisX != 0)
+        else if(totalX != 0)
         {
-            if(thisX > 0)
+            if(totalX > 0)
             {
-                transform.position = new Vector3(transform.position.x + speed * speedModifier, transform.position.y, transform.position.z);
+                transform.position = new Vector3(transform.position.x - speed * speedModifier, transform.position.y, transform.position.z);
             }
             else
             {
-                transform.position = new Vector3(transform.position.x - speed * speedModifier, transform.position.y, transform.position.z);
+                transform.position = new Vector3(transform.position.x + speed * speedModifier, transform.position.y, transform.position.z);
             }
         }
         else
         {
-            if (thisZ > 0)
+            if (totalZ > 0)
             {
-                transform.position = new Vector3(transform.position.x, transform.position.y, transform.position.z + speed * speedModifier);
+                transform.position = new Vector3(transform.position.x, transform.position.y, transform.position.z - speed * speedModifier);
             }
             else
             {
-                transform.position = new Vector3(transform.position.x, transform.position.y, transform.position.z - speed * speedModifier);
+                transform.position = new Vector3(transform.position.x, transform.position.y, transform.position.z + speed * speedModifier);
             }
         }
 
