@@ -36,7 +36,7 @@ public class GridPlacer : MonoBehaviour
 
             if(!grid.isOccupied(snappedWorldPos))
                 title.position = snappedWorldPos;
-            if (Input.GetMouseButtonDown(0))
+            if (Input.GetMouseButtonDown(0) && hit.collider.gameObject.transform.position == title.position)
             {
                 
                 // Sees if the card is defensive and then plays it
@@ -52,7 +52,6 @@ public class GridPlacer : MonoBehaviour
                        
                         GameObject card = t as GameObject;
 
-                        Debug.Log(item.getCost());
                         if (gameManager.getEnergy() >= item.getCost())
                         {
                            

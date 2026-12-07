@@ -154,4 +154,10 @@ public abstract class TowerBase : MonoBehaviour
         enemy.dealDamage(getAttack());
     }
 
+
+    public void clearEnemiesInRange()
+    {
+        enemiesInRange.clear();
+    }
+
 }

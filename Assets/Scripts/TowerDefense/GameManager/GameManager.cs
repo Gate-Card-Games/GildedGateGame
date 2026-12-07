@@ -59,6 +59,7 @@ public class GameManager : MonoBehaviour
                 StartCoroutine(towerAttack(towers[i], i));
                 canAttack[i] = false;
             }
+
         }
 
 
@@ -90,20 +91,22 @@ public class GameManager : MonoBehaviour
 
     private IEnumerator towerAttack(TowerBase tower,int pos)
     {
-        Debug.Log("Tower Is Attacking Soon");
         
         yield return new WaitForSeconds(tower.getAttackSpeed());
-        
-        foreach(IEnemyBase enemy in enemies.getActiveEnemies())
+
+        IEnemyBase[] enemyArr = enemies.getActiveEnemies();
+        tower.clearEnemiesInRange();
+
+        foreach (IEnemyBase enemy in enemyArr) 
         {
             tower.addEnemyToList(enemy);
         }
-        if(tower.getClosestEnemy() == default)
-            Debug.Log("Its Not Here");
+        if (tower.getClosestEnemy() == default)
+            Debug.Log("No closest Enemy");
         else
+        {
             tower.Attack(tower.getClosestEnemy());
+        }
         canAttack[pos] = true;
-        Debug.Log("Tower Attacks");
-
     }
 }

@@ -61,6 +61,7 @@ public class EnemyManager : MonoBehaviour
             return;
         }
         enemies = spawner.getEnemies();
+        enemies = getActiveEnemies();
         if (spawner.getWaveOver() && getNumEnemies() == 0)
         {
             gameManager.resetEnergy();
