@@ -14,7 +14,7 @@ public class EnemySpawner : MonoBehaviour
 
     private int[] waveNumber;
 
-    private int modifer = 1;
+    private float modifer = 0.05f;
 
     private bool waveOver = false;
 

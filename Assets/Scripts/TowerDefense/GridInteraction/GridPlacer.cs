@@ -15,6 +15,8 @@ public class GridPlacer : MonoBehaviour
 
     [SerializeField] Hand hand;
 
+    [SerializeField] GameManager gameManager;
+
     private HashSet<Vector3> occupiedPosition = new HashSet<Vector3>();
 
 
@@ -32,8 +34,8 @@ public class GridPlacer : MonoBehaviour
             Vector3 snappedWorldPos = grid.getCellCenter(hit.point);
             snappedWorldPos.y += grid.getCellSize();
 
-
-            title.position = snappedWorldPos;
+            if(!grid.isOccupied(snappedWorldPos))
+                title.position = snappedWorldPos;
             if (Input.GetMouseButtonDown(0))
             {
                 // Sees if the card is defensive and then plays it
@@ -45,10 +47,12 @@ public class GridPlacer : MonoBehaviour
                     {
                         GameObject card = t as GameObject;
 
-                        if (!occupiedPosition.Contains(title.position))
+                        if (gameManager.getEnergy() <= card.GetComponent<ICardBase>().getCost())
                         {
-                            var work = Instantiate(card, title.position, Quaternion.identity);
-                            grid.placeObject(work, snappedWorldPos);
+
+                            gameManager.changeEnergy(card.GetComponent<ICardBase>().getCost());
+                            var work = grid.placeObject(card, snappedWorldPos);
+                            gameManager.addTower(work.GetComponent<TowerBase>());
                             occupiedPosition.Add(work.transform.position);
                             dHand.removeCardOn();
                             dHand.setCardOn(-1);

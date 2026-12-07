@@ -65,10 +65,11 @@ public class DislpayHand : MonoBehaviour
         {
             int size = cardArr.Count() - 1;
             GameObject obj = cardArr[cardCurrentlyOn];
-            Destroy(obj);
+            
             for(int i = cardCurrentlyOn; i < size; i++) // shifts all of the other cards down one
             {
-                PositionInHand posInHand = cardArr[i].GetComponent<PositionInHand>();
+                PositionInHand posInHand = cardArr[i + 1].GetComponent<PositionInHand>();
+                cardArr[i + 1].transform.position = new Vector3(-9.0f * scale + i * (cardArr[i + 1].transform.localScale.x + 1) * scale, 0.0f, -5.2f * scale);
                 posInHand.changePositionInHand(i);
                 //I Also Need To Add Positions For The Cards Based On The Screen Size Later
             }
@@ -88,6 +89,7 @@ public class DislpayHand : MonoBehaviour
                 newPos.changePositionInHand(size);
                 cardArr[size] = newCard;
             }
+            Destroy(obj);
         }
     }
 

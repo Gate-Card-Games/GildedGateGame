@@ -26,4 +26,9 @@ public class NexusHealth : MonoBehaviour
         return true;
     }
 
+    public int getHealth()
+    {
+        return health;
+    }
+
 }

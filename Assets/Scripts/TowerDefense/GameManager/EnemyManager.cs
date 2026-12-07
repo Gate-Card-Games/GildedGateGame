@@ -12,24 +12,58 @@ public class EnemyManager : MonoBehaviour
 
     private EnemySpawner spawner;
 
+    private GameManager gameManager;
+
     private IEnemyBase[] enemies;
 
     private float delay = 1.0f;
 
     private int waveOn = 1;
 
+    private bool gameOver = false;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         spawner = GetComponent<EnemySpawner>();
+        gameManager = GetComponent<GameManager>();
         StartCoroutine(startFirstWave());
+    }
+
+    public IEnemyBase[] getActiveEnemies()
+    {
+        IEnemyBase[] newArr = new IEnemyBase[getNumEnemies()];
+        int pos = 0;
+        for(int i = 0; i < enemies.Length; i++)
+        {
+            if (enemies[i] == default)
+                continue;
+            if (((MonoBehaviour)enemies[i]).gameObject.activeInHierarchy)
+            {
+                newArr[pos] = enemies[i];
+                pos++;
+            }
+        }
+        return newArr;
+    }
+
+    public void setGameOver()
+    {
+        gameOver = true;
+        deleteAllEnemies();
     }
 
     private void FixedUpdate()
     {
+        if (gameOver)
+        {
+            waveText.text = "";
+            return;
+        }
         enemies = spawner.getEnemies();
         if (spawner.getWaveOver() && getNumEnemies() == 0)
         {
+            gameManager.resetEnergy();
             deleteAllEnemies();
             waveOn++;
             waveText.text = "Wave: " + waveOn;
@@ -49,6 +83,8 @@ public class EnemyManager : MonoBehaviour
 
         for (int i = 0; i < enemies.Count(); i++)
         {
+            if (enemies[i] == default)
+                continue;
             if (((MonoBehaviour)enemies[i]).gameObject.activeInHierarchy)
             {
                 total++;

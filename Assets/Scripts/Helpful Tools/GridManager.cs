@@ -199,9 +199,12 @@ public class GridManager : MonoBehaviour
      *      
      *      pos:
      *          the given position
+     *          
+     *Returns:
+     *  the object that was just made
      * 
      */
-    public void placeObject(GameObject obj, Vector3 pos)
+    public GameObject placeObject(GameObject obj, Vector3 pos)
     {
         int index = getIndexOfPos(pos);
 
@@ -220,6 +223,7 @@ public class GridManager : MonoBehaviour
         var work = Instantiate(obj, newPos, Quaternion.identity);
 
         work.transform.localScale *= cellSize;
+        return work;
     }
 
     /*Summary:
@@ -332,6 +336,8 @@ public class GridManager : MonoBehaviour
         }
 
     }
+
+
 
     /** Summary:
      *      returns the index's of all the neighbors
