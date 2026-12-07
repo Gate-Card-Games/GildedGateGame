@@ -11,10 +11,12 @@ public class getHandPosition : MonoBehaviour
     {
         if (Input.GetMouseButtonDown(0))
         {
+            
             RaycastHit hit;
             Ray raycast = Camera.main.ScreenPointToRay(Input.mousePosition);
             if (Physics.Raycast(raycast, out hit, Mathf.Infinity, cardLayer))
             {
+               
                 PositionInHand posInHand = hit.transform.gameObject.GetComponent<PositionInHand>();
                 hand.setCardOn(posInHand.getPositionInHand());
             }

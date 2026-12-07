@@ -38,21 +38,24 @@ public class GridPlacer : MonoBehaviour
                 title.position = snappedWorldPos;
             if (Input.GetMouseButtonDown(0))
             {
+                
                 // Sees if the card is defensive and then plays it
                 if (dHand != null)
                 {
+                    
                     var item = hand.getItem(dHand.getCardOn());
 
                     var t = hand.playCard(dHand.getCardOn());
 
                     if (t != null)
                     {
+                       
                         GameObject card = t as GameObject;
 
-
-                        if (gameManager.getEnergy() <= item.getCost())
+                        Debug.Log(item.getCost());
+                        if (gameManager.getEnergy() >= item.getCost())
                         {
-
+                           
                             gameManager.changeEnergy(item.getCost());
                             var work = grid.placeObject(card, snappedWorldPos);
                             gameManager.addTower(work.GetComponent<TowerBase>());

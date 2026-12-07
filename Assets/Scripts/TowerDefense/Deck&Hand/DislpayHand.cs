@@ -22,7 +22,7 @@ public class DislpayHand : MonoBehaviour
     [SerializeField] int scale;
 
     //instant variables
-    private int cardCurrentlyOn = -1;
+    private int cardCurrentlyOn = 0;
 
     private List<GameObject> cardArr;
 
