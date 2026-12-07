@@ -13,6 +13,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI healthText;
 
     [SerializeField] private TextMeshProUGUI energyText;
+    [SerializeField] private GameObject menuButton;
 
     private NexusHealth health;
 
@@ -34,6 +35,8 @@ public class GameManager : MonoBehaviour
         towers = new List<TowerBase>();
 
         canAttack = new List<bool>();
+
+        menuButton.SetActive(false);
     }
 
     private void FixedUpdate()
@@ -45,6 +48,8 @@ public class GameManager : MonoBehaviour
             energyText.text = "";
 
             enemies.setGameOver();
+            menuButton.SetActive(true);
+
 
             return;
         }
