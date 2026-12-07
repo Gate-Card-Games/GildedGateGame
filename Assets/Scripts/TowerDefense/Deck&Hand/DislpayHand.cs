@@ -73,13 +73,14 @@ public class DislpayHand : MonoBehaviour
                 posInHand.changePositionInHand(i);
                 //I Also Need To Add Positions For The Cards Based On The Screen Size Later
             }
-            GameObject card = playerHand.getItem(size).getCardDisplay();
+            
             if (playerHand.getItem(size) == null)
             {
                 cardArr.RemoveAt(size);
             }
             else
             {
+                GameObject card = playerHand.getItem(size).getCardDisplay();
                 Vector3 pos = new Vector3(-9.0f * scale + size * (card.transform.localScale.x + 1) * scale, 0.0f, -5.2f * scale);
                 var newCard = makeCard(card);
 
